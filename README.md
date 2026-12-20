@@ -26,6 +26,23 @@ pnpm build
 pnpm start
 ```
 
+## Deploy to Cloudflare Workers
+
+The repository includes `wrangler.jsonc`, which deploys the built Vite client as an assets-only Cloudflare Worker with SPA fallback.
+
+- Build command: `pnpm build` (or `pnpm --filter sienna... run build`)
+- Deploy command: `npx wrangler deploy`
+- Assets directory: `dist/public` (produced by `vite build`, configured in `wrangler.jsonc`)
+
+`wrangler.jsonc` also sets `build.command` to `pnpm build`, so `wrangler deploy` produces fresh assets even if the Workers Builds project has no separate build command configured. To verify what will be uploaded without deploying:
+
+```sh
+pnpm build
+pnpm exec wrangler deploy --dry-run
+```
+
+Only the static client is deployed to Cloudflare. The Express + MySQL inquiry API in `server/` is not part of the Worker, so the consultation form cannot store submissions on the Cloudflare URL. Use a Node host (for example with the included `Dockerfile`) when the form and database are needed.
+
 The downloadable ZIP bundles local copies of the generated interior images under `client/public/images/async-images` and uses local image paths. The hosted Manus project uses stable `/manus-storage/async-images/...` paths for those assets.
 
 ## Source layout

@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers static-assets deployment for the built Vite client.
+  // `pnpm build` writes the client bundle to dist/public. Checking this config
+  // in stops `wrangler deploy` from trying to auto-edit vite.config.ts.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "interior-designer",
+  "compatibility_date": "2026-12-16",
+  "build": {
+    // Ensures `wrangler deploy` always has fresh assets in dist/public, even
+    // when Workers Builds has no separate build command configured.
+    "command": "pnpm build"
+  },
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "single-page-application"
+  }
+}
